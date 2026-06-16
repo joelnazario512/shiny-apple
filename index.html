@@ -1,0 +1,433 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Shiny Apple Auto Wash | New York's Premier Auto Detailing</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #1c1c1c;
+      --dark:     #252525;
+      --darker:   #111111;
+      --red:      #d12222;
+      --red-hov:  #b71c1c;
+      --white:    #ffffff;
+      --gray:     #aaaaaa;
+      --card:     #222222;
+    }
+
+    body {
+      font-family: 'Arial', 'Helvetica Neue', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17,17,17,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--red);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 40px;
+    }
+    .logo img { height: 58px; object-fit: contain; }
+    nav a {
+      color: var(--white); text-decoration: none;
+      margin-left: 28px; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--red); }
+
+    .btn {
+      display: inline-block; background: var(--red); color: var(--white);
+      padding: 12px 28px; border-radius: 4px; text-decoration: none;
+      font-weight: 700; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 0.8px; transition: background .2s, transform .1s;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { background: var(--red-hov); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block; border: 2px solid var(--white); color: var(--white);
+      padding: 12px 28px; border-radius: 4px; text-decoration: none;
+      font-weight: 700; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 0.8px; transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--white); color: var(--black); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 88vh;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://bigshinyapple.com/wp-content/uploads/2024/04/rightlook-site-image-detail-main-header-tg-3.png');
+      background-size: cover; background-position: center;
+      filter: brightness(0.3);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 820px; padding: 40px 20px;
+    }
+    .hero-badge {
+      display: inline-block; background: var(--red); color: var(--white);
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; padding: 6px 18px; border-radius: 2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 3.4rem; font-weight: 900; line-height: 1.08;
+      margin-bottom: 20px; text-transform: uppercase;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p {
+      font-size: 1.15rem; color: rgba(255,255,255,.82);
+      max-width: 580px; margin: 0 auto 36px;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--red);
+      padding: 14px 40px;
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+    }
+    .trust-bar .item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .trust-bar .item .icon { font-size: 18px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 80px 40px; }
+    .section-tag {
+      display: inline-block; color: var(--red);
+      font-size: 11px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 2.2rem; font-weight: 900;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .sub {
+      color: var(--gray); font-size: 1rem;
+      max-width: 560px; margin-bottom: 48px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--darker); text-align: center; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto; text-align: left;
+    }
+    .service-card {
+      background: var(--card); border-radius: 8px;
+      overflow: hidden; border: 1px solid #333;
+      transition: border-color .2s, transform .2s;
+    }
+    .service-card:hover { border-color: var(--red); transform: translateY(-4px); }
+    .service-card img { width: 100%; height: 200px; object-fit: cover; }
+    .service-img-placeholder {
+      width: 100%; height: 200px;
+      background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+    }
+    .service-body { padding: 24px; }
+    .service-body h3 {
+      font-size: 1rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 10px;
+    }
+    .service-body p { font-size: .88rem; color: var(--gray); margin-bottom: 16px; }
+    .service-tag {
+      display: inline-block;
+      background: rgba(209,34,34,.12); color: var(--red);
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+      border: 1px solid rgba(209,34,34,.3);
+    }
+
+    /* ── WHY US ── */
+    .why-section { background: var(--black); padding: 80px 40px; }
+    .why-wrap {
+      display: flex; flex-wrap: wrap; gap: 60px;
+      align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .why-text { flex: 1; min-width: 280px; }
+    .why-text p.sub { margin-bottom: 28px; }
+    .why-grid {
+      flex: 1; min-width: 280px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .why-card {
+      background: var(--card); border-radius: 8px;
+      padding: 22px; border-left: 3px solid var(--red);
+    }
+    .why-card .icon { font-size: 28px; margin-bottom: 10px; }
+    .why-card h4 {
+      font-size: .85rem; font-weight: 800;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .why-card p { font-size: .8rem; color: var(--gray); }
+
+    /* ── CTA ── */
+    .cta { background: var(--red); text-align: center; padding: 80px 40px; }
+    .cta h2 { color: var(--white); font-size: 2.4rem; margin-bottom: 16px; }
+    .cta p {
+      color: rgba(255,255,255,.85); font-size: 1.1rem;
+      max-width: 520px; margin: 0 auto 36px;
+    }
+    .cta .btn {
+      background: var(--white); color: var(--red);
+      font-size: 15px; padding: 16px 44px;
+    }
+    .cta .btn:hover { background: var(--black); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--darker); padding: 48px 40px;
+      display: flex; flex-wrap: wrap; gap: 40px;
+      justify-content: space-between;
+      border-top: 2px solid #2a2a2a;
+    }
+    .footer-brand img { height: 52px; margin-bottom: 14px; display: block; }
+    .footer-brand p { font-size: .85rem; color: var(--gray); max-width: 240px; }
+    .footer-col h4 {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--red); margin-bottom: 14px;
+    }
+    .footer-col a {
+      display: block; color: var(--gray);
+      text-decoration: none; font-size: 13px;
+      margin-bottom: 9px; transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      background: #111; text-align: center;
+      padding: 16px 40px; font-size: 12px; color: var(--gray);
+      border-top: 1px solid #222;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header { padding: 12px 20px; flex-wrap: wrap; gap: 10px; }
+      nav { display: none; }
+      .hero h1 { font-size: 2.1rem; }
+      section { padding: 60px 20px; }
+      .trust-bar { gap: 24px; padding: 14px 20px; font-size: 11px; }
+      .why-wrap { flex-direction: column; gap: 36px; }
+      .why-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">
+    <img src="https://bigshinyapple.com/wp-content/uploads/2024/04/big-shiny-apple-auto-wash-inc-logo-1148.png"
+         alt="Big Shiny Apple Auto Wash" />
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#book">Book</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#book" class="btn">Book Now</a>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ New York's #1 Auto Detailing ✦</div>
+    <h1>Make Your Car<br/><span>Shine Like New</span></h1>
+    <p>Expert ceramic coating, paint correction, headlight restoration &amp;
+       premium detailing — delivered by New York's most trusted auto care team.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn">Book Your Appointment</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar">
+  <div class="item"><span class="icon">⭐</span> 5-Star Rated</div>
+  <div class="item"><span class="icon">🚗</span> All Vehicle Types</div>
+  <div class="item"><span class="icon">🛡️</span> Certified Technicians</div>
+  <div class="item"><span class="icon">📍</span> New York City</div>
+  <div class="item"><span class="icon">💬</span> 24/7 AI Chat Support</div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <p class="section-tag">What We Offer</p>
+  <h2>Our Premium Services</h2>
+  <p class="sub">Professional auto detailing services tailored to protect your investment
+     and keep your car looking showroom-fresh.</p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <img src="https://bigshinyapple.com/wp-content/uploads/2022/08/ceramic-coat-gallery-2.jpg"
+           alt="Ceramic Coating" />
+      <div class="service-body">
+        <h3>Ceramic Coating</h3>
+        <p>A liquid polymer that chemically bonds to your factory paint, creating a
+           long-lasting high-gloss shield against UV, scratches &amp; contaminants.
+           Lasts 2–5 years.</p>
+        <span class="service-tag">Best Seller</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-placeholder">🔧</div>
+      <div class="service-body">
+        <h3>Paint Correction</h3>
+        <p>Multi-step machine polishing removes swirl marks, scratches, water spots
+           and oxidation — restoring paint to near-showroom perfection.</p>
+        <span class="service-tag">Recommended</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-placeholder">💡</div>
+      <div class="service-body">
+        <h3>Headlight Restoration</h3>
+        <p>We remove yellowing and oxidation from headlight lenses, restoring
+           crystal clarity and improving night-time visibility &amp; safety.</p>
+        <span class="service-tag">Quick Service</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-placeholder">🪟</div>
+      <div class="service-body">
+        <h3>Window Tinting</h3>
+        <p>Premium ceramic, carbon, or dyed tint film. UV protection, heat
+           reduction and a sleeker look for every vehicle type.</p>
+        <span class="service-tag">UV Protection</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-placeholder">🧽</div>
+      <div class="service-body">
+        <h3>Interior Detailing</h3>
+        <p>Full deep-clean of all interior surfaces — seats, carpets, dashboard,
+           door panels and more. Eliminates stains, odors and bacteria.</p>
+        <span class="service-tag">Deep Clean</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img-placeholder">✨</div>
+      <div class="service-body">
+        <h3>Exterior Detailing</h3>
+        <p>Complete wash, clay bar treatment, polish and sealant. Removes
+           embedded surface contaminants and restores a brilliant deep shine.</p>
+        <span class="service-tag">Full Detail</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section class="why-section" id="why-us">
+  <div class="why-wrap">
+    <div class="why-text">
+      <p class="section-tag">Why Choose Us</p>
+      <h2>New York's Most Trusted Detailing Shop</h2>
+      <p class="sub">From daily drivers to luxury vehicles, we deliver precision
+         detailing with professional-grade products and a passion for perfection.</p>
+      <a href="#book" class="btn">Get Started Today</a>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon">🏆</div>
+        <h4>Expert Team</h4>
+        <p>Certified detailers with years of NYC experience on all vehicle types.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">🧪</div>
+        <h4>Pro-Grade Products</h4>
+        <p>Only premium, industry-trusted products touch your vehicle.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">⚡</div>
+        <h4>Fast Turnaround</h4>
+        <p>Efficient service without ever cutting corners on quality.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">💯</div>
+        <h4>Satisfaction Guarantee</h4>
+        <p>We don't stop until your car looks absolutely perfect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOK CTA ══ -->
+<section class="cta" id="book">
+  <h2>Ready to Make Your Car Shine?</h2>
+  <p>Book your appointment today and experience the Big Shiny Apple difference.
+     Our AI assistant is standing by to help!</p>
+  <a href="https://bigshinyapple.com/" class="btn" target="_blank">Book Your Appointment Now</a>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="contact">
+  <div class="footer-brand">
+    <img src="https://bigshinyapple.com/wp-content/uploads/2024/04/big-shiny-apple-auto-wash-inc-logo-1148.png"
+         alt="Big Shiny Apple" />
+    <p>New York's premier auto detailing service. Flawless finishes and lasting
+       protection for every vehicle.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Services</h4>
+    <a href="#services">Ceramic Coating</a>
+    <a href="#services">Paint Correction</a>
+    <a href="#services">Headlight Restoration</a>
+    <a href="#services">Window Tinting</a>
+    <a href="#services">Interior Detailing</a>
+    <a href="#services">Exterior Detailing</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="https://bigshinyapple.com/" target="_blank">Official Website</a>
+    <a href="#book">Book Appointment</a>
+    <a href="#why-us">About Us</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <a href="#">New York City, NY</a>
+    <a href="https://bigshinyapple.com/" target="_blank">bigshinyapple.com</a>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  &copy; 2026 Big Shiny Apple Auto Wash Inc. All rights reserved. &nbsp;|&nbsp; New York, NY
+</div>
+
+<!--
+=================================================================
+  CHAT WIDGET EMBED
+  1. Go to Settings → Chat Widget → Get Code in your sub-account
+  2. Replace the script below with your actual embed snippet
+=================================================================
+-->
+<script src="https://beta.leadconnectorhq.com/loader.js" data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a308cdc612788283cd59fb0"></script>
+</body>
+</html>
